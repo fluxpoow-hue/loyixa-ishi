@@ -1,0 +1,82 @@
+body {
+  margin: 0;
+  height: 100vh;
+  font-family: "Segoe UI", sans-serif;
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  background: #fff;
+  padding: 30px;
+  border-radius: 15px;
+  width: 320px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  text-align: center;
+}
+
+h2 {
+  margin-bottom: 15px;
+  color: #333;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border: none;
+  border-radius: 8px;
+  background: #f1f1f1;
+  font-size: 14px;
+}
+
+input:focus {
+  outline: none;
+  background: #e0e7ff;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #ff7eb3, #ff758c);
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.divider {
+  margin: 20px 0;
+  height: 1px;
+  background: #ddd;
+}
+
+.slider {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 15px;
+  margin-top: 10px;
+}
+
+.slides {
+  display: flex;
+  transition: transform 0.8s ease-in-out;
+}
+
+.slide {
+  min-width: 100%;
+  padding: 60px 20px;
+  text-align: center;
+  font-size: 24px;
+  color: white;
+
+  /* faqat toza ko‘k gradient */
+  background: linear-gradient(135deg, #2196f3, #1565c0);
+
+  /* qora effectni yo‘q qilish */
+  box-shadow: none;
+}

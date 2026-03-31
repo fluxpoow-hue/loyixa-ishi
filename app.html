@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <title>App</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h2 id="welcome">Welcome</h2>
+      <button onclick="logout()">Logout</button>
+
+      <h3>Text to Speech</h3>
+      <input id="text" type="text" placeholder="Write text..." />
+      <button onclick="speak()">Speak</button>
+
+      <h3>Slider</h3>
+
+      <div class="slider">
+        <div class="slides" id="slides">
+          <div class="slide">Slide 1</div>
+          <div class="slide">Slide 2</div>
+          <div class="slide">Slide 3</div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // USERNAME chiqarish
+      let user = localStorage.getItem("username");
+      document.getElementById("welcome").innerText = "Welcome, " + user;
+
+      // TEXT TO SPEECH
+      function speak() {
+        let text = document.getElementById("text").value;
+
+        let speech = new SpeechSynthesisUtterance(text);
+        speech.lang = "en-US";
+
+        window.speechSynthesis.speak(speech);
+      }
+
+      // LOGOUT
+      function logout() {
+        window.location.href = "index.html";
+      }
+
+      let index = 0;
+      let totalSlides = 3;
+
+      function autoSlide() {
+        index++;
+        if (index >= totalSlides) {
+          index = 0;
+        }
+
+        document.getElementById("slides").style.transform =
+          "translateX(" + -index * 100 + "%)";
+      }
+
+      // 2.5 sekundda aylansin
+      setInterval(autoSlide, 2500);
+    </script>
+  </body>
+</html>
